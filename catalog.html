@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g fill='none' stroke='%23c77dff' stroke-width='5'><ellipse cx='32' cy='32' rx='29' ry='11' transform='rotate(-20 32 32)'/><circle cx='32' cy='32' r='16' fill='%23000' stroke='%237b2cbf'/><path d='M3 32A29 11 0 0 0 61 32' transform='rotate(-20 32 32)'/></g></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiGlowing</title>
+<style>
+body { margin: 0; padding: 32px 16px; min-height: 100vh; box-sizing: border-box; text-align: center;
+  font-family: sans-serif; color: #f4eaff; background: radial-gradient(circle at 50% 30%, #6a1fc4, #16032f) fixed; }
+h1 { text-shadow: 0 0 30px #a45cff; }
+a { color: #e7c6ff; font-weight: 700; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 900px; margin: 48px auto; }
+.card { padding: 48px 12px; border-radius: 20px; background: #4a148c; font-size: 1.2rem;
+  text-decoration: none; box-shadow: 0 18px 40px #0b0119aa; }
+.card:hover { background: #7b2cbf; }
+@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <h1>Каталог</h1>
+  <div class="cards">
+    <a class="card" href="simple.html">Звичайний сайт</a>
+    <a class="card" href="medium.html">Середній сайт</a>
+    <a class="card" href="large.html">Великий сайт</a>
+  </div>
+  <a href="index.html">Назад на головну</a>
+</body>
+</html>

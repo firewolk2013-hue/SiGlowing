@@ -1,0 +1,87 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Manrope, sans-serif;
+    color: #f4eaff;
+    background: radial-gradient(circle at 50% 40%, #5b1a9e, #2e0a5c 55%, #16032f) fixed;
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden;
+  }
+  h1, h2 { font-family: Unbounded, sans-serif; text-shadow: 0 6px 24px #0b0119, 0 0 30px #a45cff; }
+  h1 { font-size: clamp(1.7rem, 5vw, 3rem); padding: 40px 16px 12px; }
+  p { line-height: 1.6; padding: 0 16px; }
+
+  /* Сонячна система */
+  .system {
+    --size: min(86vw, 900px);
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    margin: 48px auto;
+  }
+  .sun {
+    position: absolute; inset: 0; margin: auto;
+    width: 24%; height: 24%;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, #e7a8ff 40%, #9a2bf0);
+    box-shadow: 0 0 40px #c77dff, 0 0 90px #9d4edd;
+    color: #2e0a5c; font: 700 clamp(.7rem, 2.2vw, 1.1rem) Unbounded, sans-serif;
+  }
+  .orbit {
+    position: absolute; inset: 0; margin: auto;
+    width: var(--d); height: var(--d);
+    border: 1px solid #c9a0ff55;
+    border-radius: 50%;
+    box-shadow: 0 0 18px #7b2cbf66, inset 0 0 18px #7b2cbf66;
+    animation: spin var(--t) linear infinite;
+    animation-delay: var(--start);
+    pointer-events: none;
+  }
+  .planet {
+    position: absolute; top: 0; left: 50%;
+    width: 0; height: 0;
+    animation: spin var(--t) linear infinite reverse; /* щоб напис не перевертався */
+    animation-delay: var(--start);
+    color: inherit; text-decoration: none;
+    pointer-events: auto;
+  }
+  .ball {
+    position: absolute; width: var(--p); height: var(--p);
+    min-width: var(--p); min-height: var(--p);
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #f3dcff, var(--c) 50%, #240046);
+    box-shadow: 8px 10px 20px #0b0119cc, 0 0 16px var(--c);
+    transition: scale .25s;
+  }
+  .label {
+    position: absolute; top: calc(var(--p) / 2 + 6px);
+    translate: -50% 0; white-space: nowrap;
+    font-weight: 700; font-size: clamp(.75rem, 2.4vw, 1rem);
+    text-shadow: 0 2px 6px #000, 0 0 10px #000;
+  }
+  .planet:hover .ball, .planet:focus-visible .ball { scale: 1.3; }
+  .system:hover *, .system:focus-within * { animation-play-state: paused; }
+  @keyframes spin { to { rotate: 360deg; } }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit, .planet { animation-play-state: paused; }
+  }
+
+  /* Послуги та контакти */
+  .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; padding: 24px 16px 56px; }
+  .card {
+    width: 250px; padding: 24px 8px; border-radius: 20px;
+    background: #4a148c;
+    box-shadow: 0 18px 40px #0b0119aa, inset 0 1px 0 #c9a0ff66;
+    scroll-margin-top: 24px;
+  }
+  .card h2 { font-size: 1.1rem; margin-bottom: 10px; }
+  .tg { display: inline-block; margin-top: 12px; color: #e7c6ff; font-weight: 700; }
+  .btn {
+    display: inline-block; margin: 20px 0 56px; padding: 16px 32px;
+    border-radius: 50px; background: #b266ff; color: #1c0440;
+    font-weight: 700; text-decoration: none;
+    box-shadow: 0 10px 30px #b266ff88;
+  }
